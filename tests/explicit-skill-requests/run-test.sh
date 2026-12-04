@@ -5,7 +5,9 @@
 # Tests whether Claude invokes a skill when the user explicitly requests it by name
 # (without using the plugin namespace prefix)
 #
-# Uses isolated HOME to avoid user context interference
+# Isolates the project directory only (a fresh temp dir). HOME is NOT isolated:
+# the user's ~/.claude (CLAUDE.md, plugins, memory, hooks) still loads, and
+# --dangerously-skip-permissions lets the session act outside the temp dir.
 
 set -e
 
@@ -59,7 +61,7 @@ Create login and register endpoints.
 Protect routes with JWT validation.
 EOF
 
-# Run Claude with isolated environment
+# Run Claude in the temp project dir (user config still loads; see header)
 LOG_FILE="$OUTPUT_DIR/claude-output.json"
 cd "$PROJECT_DIR"
 
