@@ -7,7 +7,7 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 ## Overview
 
-Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, the contract (signatures + behavioral criteria + normative cases), testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+Write comprehensive implementation plans assuming the engineer has zero context for our codebase and questionable taste. Document everything they need to know: which files to touch for each task, the contract (signatures + behavioral criteria + normative cases), testing, docs they might need to check, how to test it. Give them the first slice as bite-sized tasks and the rest as coarse milestones (see **Tracer Bullet First**). DRY. YAGNI. TDD. Frequent commits.
 
 Assume they are a skilled developer, but know almost nothing about our toolset or problem domain. Assume they don't know good test design very well.
 
@@ -63,6 +63,18 @@ governs and one of the two is wrong.
 ## Scope Check
 
 If the spec covers multiple independent subsystems, it should have been broken into sub-project specs during brainstorming. If it wasn't, suggest breaking this into separate plans — one per subsystem. Each plan should produce working, testable software on its own.
+
+## Tracer Bullet First
+
+Task 1 is the thinnest end-to-end slice your human partner can run or look
+at: real input to real output through every layer the feature touches,
+rough everywhere else. Only Task 1, and any task it depends on, gets the
+full task structure below. Everything after it is a list of milestones, one
+line each, with no contracts or normative cases. End the task list with a
+stop: once your partner has reviewed the slice, write the next slice's
+tasks. The slice decides what the later detail should be.
+
+Your partner can ask for a full plan instead; then plan every task in full.
 
 ## File Structure
 
@@ -256,7 +268,7 @@ Every step must contain the actual content an engineer needs. These are **plan f
 
 After writing the complete plan, look at the spec with fresh eyes and check the plan against it. This is a checklist you run yourself — not a subagent dispatch.
 
-**1. Spec coverage, both directions:** Skim each section/requirement in the spec — can you point to a task that implements it? Then read your tasks — can you point to the spec section each behavioral criterion and normative case came from? Unsourced behavior means you authored spec inside the plan; take it through **Spec Amendment** instead. Then extend the same check beyond behavior: every non-behavioral addition — phases, process machinery, tooling, abstractions, docs — traces to the spec or to an owner instruction you can quote. Untraceable additions are removed or listed as offered.
+**1. Spec coverage, both directions:** Skim each section/requirement in the spec — can you point to a task or milestone that implements it? Then read your tasks — can you point to the spec section each behavioral criterion and normative case came from? Unsourced behavior means you authored spec inside the plan; take it through **Spec Amendment** instead. Then extend the same check beyond behavior: every non-behavioral addition — phases, process machinery, tooling, abstractions, docs — traces to the spec or to an owner instruction you can quote. Untraceable additions are removed or listed as offered.
 
 **2. Placeholder scan:** Search your plan for red flags — any of the patterns from the "No Placeholders" section above. Fix them.
 
@@ -266,7 +278,7 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **5. Convergence check:** Go task by task — not a fixed sample, which leaves the vague criteria in task 9 undetected. For each task's vaguest criterion, ask: could two competent implementers, working from the criteria and normative cases alone, build measurably different things? If yes, add the missing exact values — not test code.
 
-If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
+If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task or milestone, add a milestone (a task only if it belongs to the first slice).
 
 ## Spec Amendment
 

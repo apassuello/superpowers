@@ -35,6 +35,8 @@ For each task:
 
 ### Step 3: Complete Development
 
+If the plan ends with milestones (a tracer-bullet plan), stop after the slice's tasks: show the slice to your human partner and return to superpowers:writing-plans for the next slice. Finish the branch only after the last slice.
+
 After all tasks complete and verified:
 - Announce: "I'm using the finishing-a-development-branch skill to complete this work."
 - **REQUIRED SUB-SKILL:** Use superpowers:finishing-a-development-branch

@@ -51,11 +51,32 @@ override it:
 - **Architectural** — new projects, new subsystems, changes that
   restructure how components fit together or alter interfaces others
   depend on. Follow the full process: questions, approaches, sectioned
-  design, written spec, then the writing-plans skill.
+  design, written spec, then the writing-plans skill. The spec pins
+  exact values for the first slice only (see writing-plans, **Tracer
+  Bullet First**); later parts stay at the level of contracts until
+  they are next.
 
 When in doubt between two paths, take the heavier one. The ratchet is
 one-way: hidden complexity discovered mid-task upgrades the path —
 stop, say so, and step up. Nothing downgrades mid-task.
+
+## Staged Work: One Stage Per Reply
+
+When your human partner asks for an assessment, an exploration or a plan
+before any code, or names an order ("assess, then design, then a coarse
+plan"), do one stage per reply and stop:
+
+1. **Assessment:** what exists and what is known. Every claim carries its
+   basis: **run** (a command run this session), **read** (file:line),
+   **said** (your partner's words, quoted) or **unverified**. Unverified
+   claims are listed, never built on.
+2. **Design:** only after the assessment is accepted.
+3. **Coarse plan:** milestones, one line each. Detail comes when a
+   milestone is next.
+
+Write nothing for a stage your partner has not reached: no decisions,
+numbers or specifics they have not asked for yet. Completeness at an early
+stage is a defect, not diligence.
 
 ## Anti-Pattern: "Too Simple To Need Approval"
 
@@ -193,7 +214,7 @@ plus a short in-chat design is the whole process.
 - Ask after each section whether it looks right so far
 - Cover: architecture, components, data flow, error handling, testing — at the level of contracts, behavior, and signatures, not pre-written implementations
 - Signatures and API surface are welcome (they pin cross-codebase homogeneity so separately-built units stay consistent); implementation bodies are the build phase's job. This is the same Artifact Content Rule that writing-plans applies to plans.
-- **Pin behavior to exact values.** Where behavior has a definite answer, the spec states it: literal inputs and outputs, error messages, wire formats, key order, sort keys, boundary results. `superpowers:writing-plans` requires every normative case in a task to trace back to a spec section — behavior the spec leaves loose gets invented at plan time, or bounces back through Spec Amendment. Exact values here, tests in the build phase.
+- **Pin behavior to exact values, for the first slice.** Where behavior in the first slice has a definite answer, the spec states it: literal inputs and outputs, error messages, wire formats, key order, sort keys, boundary results. `superpowers:writing-plans` requires every normative case in a task to trace back to a spec section — behavior the spec leaves loose gets invented at plan time, or bounces back through Spec Amendment. Exact values here, tests in the build phase.
 - Be ready to go back and clarify if something doesn't make sense
 
 **Design for isolation and clarity:**
